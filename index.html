@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LevelUp Engine — Discipline = Power</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════ SCAN LINES OVERLAY -->
+<div class="scanlines"></div>
+<div class="noise-overlay"></div>
+
+<!-- ═══════════════════════════════════════════════ SIDEBAR NAV -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <span class="brand-icon">⚔</span>
+    <span class="brand-name">LevelUp<br><em>Engine</em></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" class="nav-link active" data-section="dashboard"><span class="nav-icon">◈</span> Dashboard</a></li>
+    <li><a href="#" class="nav-link" data-section="quests"><span class="nav-icon">⚔</span> Quests</a></li>
+    <li><a href="#" class="nav-link" data-section="reflection"><span class="nav-icon">✦</span> Reflection</a></li>
+    <li><a href="#" class="nav-link" data-section="content"><span class="nav-icon">▶</span> Content Tracker</a></li>
+    <li><a href="#" class="nav-link" data-section="analytics"><span class="nav-icon">◉</span> Analytics</a></li>
+    <li><a href="#" class="nav-link" data-section="focus"><span class="nav-icon">◎</span> Focus Mode</a></li>
+  </ul>
+  <div class="sidebar-player">
+    <div class="player-avatar" id="playerAvatar">⚡</div>
+    <div class="player-info">
+      <span class="player-name" id="sidebarPlayerName">Hunter</span>
+      <span class="player-rank" id="sidebarRank">E-Rank</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════ HAMBURGER -->
+<button class="hamburger" id="hamburger" aria-label="Toggle menu">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- ═══════════════════════════════════════════════ MAIN CONTENT -->
+<main class="main-content" id="mainContent">
+
+  <!-- ══════════ DASHBOARD SECTION -->
+  <section class="section active" id="section-dashboard">
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+      <div class="hero-bg-glow"></div>
+      <div class="hero-text">
+        <p class="hero-sub" id="dynamicGreeting">Initializing...</p>
+        <h1 class="hero-title">ARE YOU WORTHY<br><span class="accent-text">TODAY?</span></h1>
+        <p class="hero-tagline">Every second you hesitate, someone else is grinding. <span class="accent-text">RISE.</span></p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-orb">
+          <svg class="orb-ring" viewBox="0 0 120 120">
+            <circle class="orb-track" cx="60" cy="60" r="50"/>
+            <circle class="orb-fill" id="dailyProgressRing" cx="60" cy="60" r="50" style="--pct:0"/>
+          </svg>
+          <div class="orb-inner">
+            <span class="orb-value" id="dailyProgressPct">0%</span>
+            <span class="orb-label">Daily</span>
+          </div>
+        </div>
+        <div class="streak-display">
+          <div class="streak-fire">🔥</div>
+          <div class="streak-number" id="streakCount">0</div>
+          <div class="streak-label">Day Streak</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- XP Bar Row -->
+    <div class="xp-row">
+      <div class="level-badge">
+        <span class="level-num" id="playerLevel">1</span>
+        <span class="level-tag">LVL</span>
+      </div>
+      <div class="xp-bar-wrap">
+        <div class="xp-label-row">
+          <span class="rank-title" id="playerRank">E-Rank Hunter</span>
+          <span class="xp-numbers"><span id="currentXP">0</span> / <span id="nextLevelXP">200</span> XP</span>
+        </div>
+        <div class="xp-bar-bg">
+          <div class="xp-bar-fill" id="xpBarFill" style="width:0%"></div>
+          <div class="xp-bar-glow"></div>
+        </div>
+        <div class="xp-total-row">Total XP earned: <span id="totalXPEarned">0</span></div>
+      </div>
+    </div>
+
+    <!-- Today's Boss Fight Preview -->
+    <div class="boss-preview-card">
+      <div class="boss-alert-badge">⚠ BOSS FIGHT</div>
+      <div class="boss-details">
+        <h3 class="boss-name" id="dashBossName">Loading...</h3>
+        <p class="boss-desc" id="dashBossDesc">Today's rotating challenge awaits</p>
+      </div>
+      <div class="boss-status" id="dashBossStatus">
+        <span class="status-dot incomplete"></span> Pending
+      </div>
+    </div>
+
+    <!-- Quick Quest Overview -->
+    <div class="section-header">
+      <h2 class="section-title">Quest Overview</h2>
+      <span class="section-line"></span>
+    </div>
+    <div class="quest-overview-grid" id="questOverviewGrid">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Recent Reflections Preview -->
+    <div class="section-header">
+      <h2 class="section-title">Recent Reflections</h2>
+      <span class="section-line"></span>
+    </div>
+    <div class="recent-reflections" id="recentReflections">
+      <p class="empty-state">No reflections yet. Document your journey.</p>
+    </div>
+
+  </section>
+
+  <!-- ══════════ QUESTS SECTION -->
+  <section class="section" id="section-quests">
+    <div class="section-header">
+      <h2 class="section-title">⚔ Quest Board</h2>
+      <span class="section-line"></span>
+    </div>
+
+    <!-- Non-Negotiable Quests -->
+    <div class="quest-category">
+      <div class="category-label green">🟢 NON-NEGOTIABLE QUESTS — Core Training</div>
+      <div class="quests-grid" id="nonNegotiableQuests">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Boss Fight -->
+    <div class="quest-category">
+      <div class="category-label red">🔴 TODAY'S BOSS FIGHT — Rotating Challenge</div>
+      <div class="quests-grid" id="bossQuest">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Side Quests -->
+    <div class="quest-category">
+      <div class="category-label blue">🔵 SIDE QUESTS — Bonus XP</div>
+      <div class="quests-grid" id="sideQuests">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════ REFLECTION SECTION -->
+  <section class="section" id="section-reflection">
+    <div class="section-header">
+      <h2 class="section-title">✦ Daily Reflection</h2>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="reflection-layout">
+      <div class="reflection-form-card">
+        <h3 class="card-title">Log Today's Entry</h3>
+        <p class="form-date" id="reflectionDate"></p>
+
+        <div class="form-group">
+          <label class="form-label">What did you complete today?</label>
+          <textarea class="form-input" id="reflectComplete" rows="3" placeholder="List your victories, however small..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">What did you learn?</label>
+          <textarea class="form-input" id="reflectLearn" rows="3" placeholder="Knowledge gained is XP earned..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Mood Rating</label>
+          <div class="mood-selector" id="moodSelector">
+            <button class="mood-btn" data-mood="1">😤 1</button>
+            <button class="mood-btn" data-mood="2">😐 2</button>
+            <button class="mood-btn" data-mood="3">😊 3</button>
+            <button class="mood-btn" data-mood="4">😄 4</button>
+            <button class="mood-btn" data-mood="5">🔥 5</button>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="saveReflection">✦ Save Reflection</button>
+        <div class="save-feedback" id="saveFeedback"></div>
+      </div>
+
+      <div class="reflection-history">
+        <h3 class="card-title">Reflection Archive</h3>
+        <div class="history-list" id="reflectionHistory">
+          <p class="empty-state">No entries yet. Begin your log.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CONTENT TRACKER SECTION -->
+  <section class="section" id="section-content">
+    <div class="section-header">
+      <h2 class="section-title">▶ Content Tracker</h2>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="content-tabs">
+      <button class="content-tab active" data-type="youtube">YouTube</button>
+      <button class="content-tab" data-type="instagram">Instagram</button>
+    </div>
+
+    <div class="content-add-form">
+      <input type="text" class="form-input inline" id="contentTitle" placeholder="Content title / idea..."/>
+      <button class="btn-primary small" id="addContentBtn">+ Add</button>
+    </div>
+
+    <div class="kanban-board" id="kanbanBoard">
+      <div class="kanban-col" data-stage="idea">
+        <div class="kanban-col-header">💡 Idea</div>
+        <div class="kanban-col-items" id="col-idea"></div>
+      </div>
+      <div class="kanban-col" data-stage="editing">
+        <div class="kanban-col-header">✂ Editing</div>
+        <div class="kanban-col-items" id="col-editing"></div>
+      </div>
+      <div class="kanban-col" data-stage="posted">
+        <div class="kanban-col-header">✅ Posted</div>
+        <div class="kanban-col-items" id="col-posted"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════ ANALYTICS SECTION -->
+  <section class="section" id="section-analytics">
+    <div class="section-header">
+      <h2 class="section-title">◉ Analytics</h2>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="analytics-stats-row">
+      <div class="analytics-stat-card">
+        <div class="analytics-val" id="totalXPStat">0</div>
+        <div class="analytics-label">Total XP</div>
+      </div>
+      <div class="analytics-stat-card">
+        <div class="analytics-val" id="totalDaysStat">0</div>
+        <div class="analytics-label">Days Tracked</div>
+      </div>
+      <div class="analytics-stat-card">
+        <div class="analytics-val" id="bestStreakStat">0</div>
+        <div class="analytics-label">Best Streak 🔥</div>
+      </div>
+      <div class="analytics-stat-card">
+        <div class="analytics-val" id="tasksCompletedStat">0</div>
+        <div class="analytics-label">Tasks Completed</div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:2rem">
+      <h2 class="section-title">Weekly Quest Completion</h2>
+      <span class="section-line"></span>
+    </div>
+    <div class="chart-container">
+      <canvas id="weeklyChart"></canvas>
+      <div class="chart-y-labels" id="chartYLabels"></div>
+      <div class="chart-bars" id="chartBars"></div>
+      <div class="chart-x-labels" id="chartXLabels"></div>
+    </div>
+
+    <div class="section-header" style="margin-top:2rem">
+      <h2 class="section-title">Quest Completion Rate</h2>
+      <span class="section-line"></span>
+    </div>
+    <div class="quest-stats-list" id="questStatsList">
+      <!-- Populated by JS -->
+    </div>
+
+  </section>
+
+  <!-- ══════════ FOCUS MODE SECTION -->
+  <section class="section" id="section-focus">
+    <div class="focus-mode-wrapper">
+      <div class="focus-card">
+        <div class="focus-mode-label" id="focusModeLabel">FOCUS SESSION</div>
+        <div class="focus-timer-display" id="focusTimerDisplay">25:00</div>
+        <div class="focus-phase" id="focusPhase">Work Phase</div>
+
+        <div class="focus-ring-wrap">
+          <svg class="focus-ring-svg" viewBox="0 0 200 200">
+            <circle class="focus-ring-track" cx="100" cy="100" r="88"/>
+            <circle class="focus-ring-fill" id="focusRingFill" cx="100" cy="100" r="88"/>
+          </svg>
+        </div>
+
+        <div class="focus-controls">
+          <button class="focus-btn" id="focusStartBtn">▶ Start</button>
+          <button class="focus-btn secondary" id="focusResetBtn">↺ Reset</button>
+        </div>
+
+        <div class="pomodoro-info">
+          Session <span id="pomodoroCount">0</span> / 4 — Next: <span id="nextPhaseLabel">Break (5 min)</span>
+        </div>
+
+        <div class="focus-task-select">
+          <label class="form-label">Focusing on:</label>
+          <select class="form-input" id="focusTaskSelect">
+            <option value="">— Select a quest —</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════ LEVEL UP MODAL -->
+<div class="modal-overlay" id="levelUpModal">
+  <div class="modal-card level-up-modal">
+    <div class="level-up-burst">⚡</div>
+    <h2 class="modal-title">LEVEL UP!</h2>
+    <p class="modal-subtitle">You have ascended.</p>
+    <div class="new-level-display" id="newLevelDisplay">Level 2</div>
+    <div class="new-rank-display" id="newRankDisplay">D-Rank Hunter</div>
+    <button class="btn-primary" id="closeLevelUp">Continue the Hunt</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ TOAST NOTIFICATION -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
